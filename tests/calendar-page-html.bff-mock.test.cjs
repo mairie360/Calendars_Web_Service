@@ -841,3 +841,20 @@ test('MAIR-484: one main landmark and one status region, mounted before its text
   await view.waitFor(() => !isCalendarPending() && view.find('MonthGrid').length === 1);
   assert.deepEqual(statuses(view.html).map(tag => tag.replace(/<[^>]*>/g, '')), ['']);
 });
+
+test('MAIR-1256 (29/11 pass): each statistic carries its type icon, « Réunion » is solid navy and « Autre » purple, « À venir » rows are padded 16', async () => {
+  const ymd = (offset) => { const d = new Date(initialDate.getFullYear(), initialDate.getMonth(), initialDate.getDate() + offset); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  await renderLoadedPage(bootstrap({
+    categories: [{ label: 'Réunion', value: 'meeting' }, { label: 'Animation', value: 'activity' }, { label: 'Cérémonie', value: 'ceremony' }, { label: 'Autre', value: 'other' }],
+    events: [calendarEvent(21, { title: 'Conseil', date: ymd(1), category: 'meeting' }), calendarEvent(22, { title: 'Divers', date: ymd(2), category: 'other' })],
+  }));
+  const card = (category) => { const at = view.html.indexOf(`data-category="${category}"`); return view.html.slice(at, view.html.indexOf('</div>', at)); };
+  assert.match(card('activity'), /lucide-party-popper/);
+  assert.match(card('ceremony'), /lucide-landmark/);
+  assert.match(card('other'), /lucide-calendar /);
+  assert.match(view.html, /data-tone="secondary-strong"[^>]*>(?:<span[^>]*><\/span>)?Réunion</, '« Réunion » is solid navy');
+  assert.match(view.html, /data-tone="purple"[^>]*>(?:<span[^>]*><\/span>)?Autre</, '« Autre » is purple');
+  assert.match(view.html, /calendar-upcoming-item [^"]*bg-\[var\(--mairie-surface-raised\)\] p-4 /);
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'src/app/app-overrides.css'), 'utf8');
+  assert.match(css, /\.calendar-stats \[data-m360-component~="Metric"\] \{\s*font-size: 28px !important;\s*line-height: 42px !important;/);
+});

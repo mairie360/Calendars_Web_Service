@@ -207,3 +207,10 @@ button {
 /* MAIR-1256: the two « Visibilité » cards share the row equally, as in the artifact (the lib inline card group
    leaves them at their content width). They stack below 12rem each. */
 .calendar-visibility [data-card] { flex: 1 1 0; min-width: 12rem; }
+
+/* MAIR-1256 (29/11 pass): the statistics value is 28 px on a 42 px line, like the artifact. The lib Metric sets its
+   size inline, hence !important. */
+.calendar-stats [data-m360-component~="Metric"] {
+  font-size: 28px !important;
+  line-height: 42px !important;
+}

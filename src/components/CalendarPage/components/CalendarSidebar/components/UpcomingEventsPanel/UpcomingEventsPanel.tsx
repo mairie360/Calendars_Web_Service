@@ -51,7 +51,7 @@ export const UpcomingEventsPanel = ({
             return (
               <li key={`${event.id}-${date.getTime()}`}>
                 <button type="button" onClick={() => onEventClick?.(event)} disabled={!onEventClick}
-                  className={joinClasses('calendar-upcoming-item flex w-full flex-col gap-1.5 rounded-md border border-transparent bg-[var(--mairie-surface-raised)] p-3 text-left transition-colors',
+                  className={joinClasses('calendar-upcoming-item flex w-full flex-col gap-1.5 rounded-md border border-transparent bg-[var(--mairie-surface-raised)] p-4 text-left transition-colors',
                     'hover:border-[var(--mairie-control-border)] hover:bg-[var(--mairie-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--mairie-accent)]/30 disabled:cursor-default')}>
                   <span className="flex min-w-0 items-start justify-between gap-2">
                     <span className="min-w-0 truncate text-sm font-semibold leading-5 text-[var(--mairie-text)]">
