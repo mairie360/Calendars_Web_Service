@@ -192,3 +192,25 @@ button {
   text-transform: none;
   letter-spacing: normal;
 }
+
+/* Mockup `Écran/Mois`: the icon of each type sits on a 28 px chip in the calendar module colour. */
+.calendar-stats [data-m360-component="MetricCard"] > span:first-child > span:last-child {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--mairie-module-calendar);
+  color: var(--mairie-on-module);
+}
+
+/* MAIR-1256: the two « Visibilité » cards share the row equally, as in the artifact (the lib inline card group
+   leaves them at their content width). They stack below 12rem each. */
+.calendar-visibility [data-card] { flex: 1 1 0; min-width: 12rem; }
+
+/* MAIR-1256 (29/11 pass): the statistics value is 28 px on a 42 px line, like the artifact. The lib Metric sets its
+   size inline, hence !important. */
+.calendar-stats [data-m360-component~="Metric"] {
+  font-size: 28px !important;
+  line-height: 42px !important;
+}
